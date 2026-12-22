@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18"><meta name="description" content="VANTA — organise tes objectifs et suis tes progrès.">
+<title>VANTA — Tes objectifs, ton rythme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">✦</div><span>VANTA</span></div>
+    <div class="topright"><div class="date-chip" id="todayLabel"></div><div class="avatar" id="topAvatar">V</div></div>
+  </header>
+
+  <section class="hero">
+    <div><div class="eyebrow">Ton espace personnel</div><h1>Fais de la place<br>à tes ambitions.</h1><p>Un objectif après l'autre. À ton rythme.</p></div>
+    <div class="streak"><strong id="streakNumber">0 ✦</strong><small>objectifs terminés</small></div>
+  </section>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <button class="active" data-page="goals">◎ &nbsp;Objectifs</button>
+    <button data-page="stats">▥ &nbsp;Statistiques</button>
+    <button data-page="plus">＋ &nbsp;Go Plus</button>
+    <button data-page="account">◉ &nbsp;Compte</button>
+  </nav>
+
+  <main>
+    <section class="page active" id="page-goals">
+      <div class="section-head"><div><h2>Mes objectifs</h2><span id="goalSubtitle">Garde le cap aujourd'hui.</span></div>
+        <div class="periods" id="goalPeriods"><button class="active" data-period="day">Jour</button><button data-period="week">Semaine</button><button data-period="month">Mois</button></div>
+      </div>
+      <div class="overview">
+        <div class="metric"><label>À accomplir</label><strong id="remainingCount">0</strong><small>objectifs en cours</small></div>
+        <div class="metric"><label>Déjà terminés</label><strong id="completedCount">0</strong><small>chaque progrès compte</small></div>
+        <div class="metric"><label>Progression</label><strong class="accent" id="progressPercent">0%</strong><small>sur la période choisie</small></div>
+      </div>
+      <div class="section-head"><h2>En cours</h2><span>Glisse une carte vers la droite pour valider →</span></div>
+      <div class="goal-list" id="activeGoals"></div>
+      <div class="section-head"><h2>Terminés</h2><span id="doneCaption">Tes petites victoires</span></div>
+      <div class="goal-list" id="doneGoals"></div>
+      <p class="hint">Astuce : sur ordinateur, utilise le bouton ✓. Sur mobile, fais glisser un objectif vers la droite.</p>
+    </section>
+
+    <section class="page" id="page-stats">
+      <div class="section-head"><div><h2>Ton évolution</h2><span>Les progrès se construisent avec le temps.</span></div>
+        <div class="periods" id="statsPeriods"><button class="active" data-period="week">Semaine</button><button data-period="month">Mois</button><button data-period="all">Tout</button></div>
+      </div>
+      <div class="overview">
+        <div class="metric"><label>Objectifs créés</label><strong id="statTotal">0</strong><small>sur la période</small></div>
+        <div class="metric"><label>Objectifs terminés</label><strong id="statDone">0</strong><small>bravo pour tes efforts</small></div>
+        <div class="metric"><label>Taux de réussite</label><strong class="accent" id="statRate">0%</strong><small>terminés / créés</small></div>
+      </div>
+      <div class="stats-grid">
+        <div class="panel"><h3>Activité récente</h3><div class="bars" id="activityBars"></div></div>
+        <div class="panel"><h3>Répartition</h3><div class="donut-wrap"><div class="donut" id="donut"><strong id="donutValue">0%</strong></div><div class="legend"><span><i class="dot"></i> Terminés</span><span><i class="dot" style="background:#2b3150"></i> En cours</span><small id="donutDetail"></small></div></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-plus">
+      <div class="add-card">
+        <div class="eyebrow">Go Plus · Passe à l'action</div><h2>Ajoute un nouvel objectif.</h2><p>Définis ce que tu veux accomplir, puis choisis la période qui te convient.</p>
+        <form id="goalForm">
+          <div class="form-grid">
+            <div class="field"><label for="goalTitle">Ton objectif</label><input id="goalTitle" maxlength="90" placeholder="Ex. Lire 20 minutes" required></div>
+            <div class="field"><label for="goalPeriod">Période</label><select id="goalPeriod"><option value="day">Aujourd'hui</option><option value="week" selected>Cette semaine</option><option value="month">Ce mois-ci</option></select></div>
+            <div class="field"><label for="goalCategory">Catégorie</label><select id="goalCategory"><option>Personnel</option><option>École</option><option>Sport</option><option>Créativité</option><option>Autre</option></select></div>
+          </div>
+          <div class="form-bottom"><button class="btn" type="submit">＋ Ajouter l'objectif</button></div>
+        </form>
+      </div>
+      <div class="panel"><h3>Quelques idées pour commencer</h3><div class="goal-list" id="ideas">
+        <div class="goal"><div class="goal-icon">📚</div><div class="goal-main"><div class="goal-title">Lire quelques pages</div><div class="goal-meta">Personnel · Semaine</div></div><button class="mini" data-idea="Lire quelques pages">Ajouter</button></div>
+        <div class="goal"><div class="goal-icon">🎯</div><div class="goal-main"><div class="goal-title">Terminer un projet en cours</div><div class="goal-meta">Créativité · Mois</div></div><button class="mini" data-idea="Terminer un projet en cours">Ajouter</button></div>
+        <div class="goal"><div class="goal-icon">🧹</div><div class="goal-main"><div class="goal-title">Ranger mon espace</div><div class="goal-meta">Personnel · Jour</div></div><button class="mini" data-idea="Ranger mon espace">Ajouter</button></div>
+      </div></div>
+    </section>
+
+    <section class="page" id="page-account">
+      <div class="section-head"><div><h2>Ton compte</h2><span>Retrouve tes objectifs sur tes appareils.</span></div></div>
+      <div class="account-layout">
+        <div class="panel profile-card"><div class="big-avatar" id="profileAvatar">V</div><h2 id="profileName">Invité</h2><p id="profileEmail">Tes données sont enregistrées sur cet appareil.</p><p style="margin-top:16px" id="accountStatus">Mode invité · crée un compte pour synchroniser.</p></div>
+        <div class="panel">
+          <h3 id="authHeading">Créer un compte ou se connecter</h3>
+          <form class="account-form" id="accountForm">
+            <div><label for="pseudo">Pseudo</label><input id="pseudo" maxlength="24" placeholder="Ton pseudo" autocomplete="nickname"></div>
+            <div><label for="email">Adresse e-mail</label><input id="email" type="email" placeholder="toi@exemple.fr" autocomplete="email" required></div>
+            <div><label for="password">Mot de passe</label><input id="password" type="password" minlength="6" placeholder="6 caractères minimum" autocomplete="new-password" required></div>
+            <div class="auth-actions"><button class="btn" type="submit" id="createBtn">Créer mon compte</button><button class="btn secondary" type="button" id="loginBtn">Se connecter</button><button class="btn secondary" type="button" id="logoutBtn" hidden>Se déconnecter</button></div>
+          </form>
+          <p class="status" id="authMessage" aria-live="polite">Tes objectifs actuels seront transférés dans ton compte lors de la création ou de la première connexion.</p>
+          <p class="hint">En créant un compte, tu acceptes que ton pseudo, ton e-mail et tes objectifs soient enregistrés dans Firebase pour permettre la synchronisation.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="footer">VANTA · Organise tes idées. Avance à ton rythme.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>
